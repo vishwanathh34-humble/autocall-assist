@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoCall Assist — Service intake</title>
+  <style>
+    :root{--ink:#17212b;--muted:#61707d;--line:#dce4e8;--bg:#f3f7f8;--card:#fff;--teal:#087f8c;--teal2:#e8f7f7;--red:#a9372b;--amber:#fff3d7}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:#102b38;color:#fff;padding:22px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:13px;background:#1aa0a5;display:grid;place-items:center;font-weight:800;font-size:18px}.brand strong{display:block;font-size:17px}.brand small{color:#bfd3d9}
+    .status{border:1px solid #55717b;border-radius:999px;padding:6px 12px;color:#d4e8ea;font-size:12px}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#43d2a0;margin-right:7px}
+    main{max-width:1180px;margin:28px auto;padding:0 18px 40px}.intro{margin-bottom:21px}.intro h1{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:0 0 8px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);max-width:750px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 28px #193b4a0b}.card-head{padding:19px 20px 13px;border-bottom:1px solid #edf1f3;display:flex;justify-content:space-between;align-items:center;gap:12px}.card-head h2{font-size:17px;margin:0}.card-body{padding:18px 20px}.tag{font-size:11px;color:var(--teal);background:var(--teal2);border-radius:99px;padding:5px 9px;font-weight:700}
+    .chat{height:350px;overflow:auto;background:#f7fafb;border:1px solid #e7eef0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;white-space:pre-wrap}.bot{background:#e7f4f4;align-self:flex-start;border-bottom-left-radius:4px}.caller{background:#153746;color:white;align-self:flex-end;border-bottom-right-radius:4px}.safety{background:#fff0e9;border:1px solid #f3c8b6;color:#802a1e}
+    form{display:flex;gap:9px;margin-top:12px}input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;outline:none}input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087f8c18}button{border:0;border-radius:10px;padding:0 17px;background:var(--teal);color:#fff;font:700 14px/1.2 inherit;cursor:pointer}button:hover{background:#066873}.secondary{background:#edf3f4;color:#354d57;padding:8px 12px;font-size:12px}
+    .hint{font-size:12px;color:var(--muted);margin:10px 0 0}.case-empty{color:#82919a;background:#f7fafb;border:1px dashed #cdd9de;border-radius:12px;padding:19px;font-size:13px}.fields{display:grid;gap:12px}.field{padding-bottom:11px;border-bottom:1px solid #edf1f3}.field:last-child{border:0;padding-bottom:0}.label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#77858e;font-weight:750}.value{margin-top:3px;min-height:22px;overflow-wrap:anywhere}.pill{display:inline-block;padding:4px 8px;background:#edf3f4;border-radius:7px;margin:3px 4px 0 0;font-size:12px}.pill.urgent{background:#fde5df;color:#992d22;font-weight:700}.riskbox{background:var(--amber);color:#6d4a08;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:13px}.how{margin-top:18px}.how h3{margin:0 0 8px;font-size:14px}.steps{display:grid;gap:9px}.step{display:flex;gap:10px;color:#52636d;font-size:13px}.num{flex:none;width:21px;height:21px;border-radius:7px;background:#e8f5f5;color:#087f8c;display:grid;place-items:center;font-size:11px;font-weight:800}
+    .foot{font-size:11px;color:#74838c;text-align:center;margin-top:20px}.foot strong{color:#53636c}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.chat{height:300px}header{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="mark">A</div><div><strong>AutoCall Assist</strong><small>Voice-first service intake</small></div></div>
+    <div class="status"><i></i><span id="mode">Starting demo…</span></div>
+  </header>
+  <main>
+    <section class="intro"><h1>Turn a phone call into a clear service case.</h1><p>A voice agent collects what the caller reports, captures diagnostic codes, and flags urgent safety concerns for a human service advisor. It does not guess repairs.</p></section>
+    <section class="layout">
+      <article class="card">
+        <div class="card-head"><h2>Try the intake conversation</h2><span class="tag">TEXT DEMO</span></div>
+        <div class="card-body">
+          <div class="chat" id="chat" aria-live="polite"><div class="bubble bot">Welcome. Tell me what is happening with the vehicle. If there is smoke, fire, a fuel leak, brake or steering failure, move to safety if possible and contact local emergency or roadside help.</div></div>
+          <form id="chat-form"><input id="message" autocomplete="off" placeholder="Describe the issue or enter a DTC, e.g. P0301" aria-label="Describe vehicle issue"><button type="submit">Send</button></form>
+          <p class="hint">Demo conversations stay in temporary server memory. Do not enter payment details or sensitive personal information.</p>
+        </div>
+      </article>
+      <aside>
+        <article class="card">
+          <div class="card-head"><h2>Live case summary</h2><button class="secondary" id="reset" type="button">Reset demo</button></div>
+          <div class="card-body" id="case-panel"><div class="case-empty">The case will appear here as the caller shares details.</div></div>
+        </article>
+        <article class="card how">
+          <div class="card-body">
+            <h3>What the agent does</h3>
+            <div class="steps"><div class="step"><span class="num">1</span><span>Collects vehicle, symptom, warning-light, and DTC details.</span></div><div class="step"><span class="num">2</span><span>Flags high-risk reports and stops routine troubleshooting.</span></div><div class="step"><span class="num">3</span><span>Hands a concise case to a human technician.</span></div></div>
+            <div class="riskbox"><strong>Safety boundary:</strong> The agent records caller-reported facts. It does not diagnose or instruct repairs.</div>
+          </div>
+        </article>
+      </aside>
+    </section>
+    <p class="foot"><strong>Hackathon prototype</strong> · AutoCall Assist · Human review required</p>
+  </main>
+  <script>
+    const chat = document.querySelector('#chat');
+    const form = document.querySelector('#chat-form');
+    const input = document.querySelector('#message');
+    const casePanel = document.querySelector('#case-panel');
+    let sessionId = `demo-${Math.random().toString(36).slice(2, 10)}`;
+    function bubble(text, who, safety=false) { const el=document.createElement('div'); el.className=`bubble ${who}${safety?' safety':''}`; el.textContent=text; chat.appendChild(el); chat.scrollTop=chat.scrollHeight; }
+    function esc(value){ return String(value||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function renderCase(c){ if(!c)return; const flags=(c.safety_flags||[]).map(x=>`<span class="pill urgent">${esc(x)}</span>`).join('')||'<span class="value">None reported</span>'; const codes=(c.dtc_codes||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')||(c.scanner_unavailable?'No code supplied':'Not captured'); casePanel.innerHTML=`<div class="fields"><div class="field"><div class="label">Priority</div><div class="value"><span class="pill ${c.urgency==='urgent'?'urgent':''}">${esc(c.urgency||'routine').toUpperCase()}${c.human_handoff?' · HUMAN HANDOFF':''}</span></div></div><div class="field"><div class="label">Vehicle</div><div class="value">${esc(c.vehicle)||'Not captured'}</div></div><div class="field"><div class="label">Reported symptom</div><div class="value">${esc(c.symptom)||'Not captured'}</div></div>${c.urgent_report && c.urgent_report!==c.symptom ? '<div class="field"><div class="label">Latest urgent report</div><div class="value">'+esc(c.urgent_report)+'</div></div>' : ''}<div class="field"><div class="label">Diagnostic codes</div><div class="value">${codes}</div></div><div class="field"><div class="label">Safety flags</div><div class="value">${flags}</div></div></div>`; }
+    form.addEventListener('submit', async e=>{e.preventDefault();const text=input.value.trim();if(!text)return;input.value='';bubble(text,'caller');try{const r=await fetch('/api/demo/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,text})});const d=await r.json();bubble(d.reply,'bot',!!d.case?.human_handoff);renderCase(d.case);}catch{bubble('The demo server did not respond. Please try again.','bot');}});
+    document.querySelector('#reset').addEventListener('click',async()=>{await fetch('/api/demo/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId})});sessionId=`demo-${Math.random().toString(36).slice(2,10)}`;chat.innerHTML='<div class="bubble bot">Welcome. Tell me what is happening with the vehicle. If there is smoke, fire, a fuel leak, brake or steering failure, move to safety if possible and contact local emergency or roadside help.</div>';casePanel.innerHTML='<div class="case-empty">The case will appear here as the caller shares details.</div>';});
+    fetch('/api/status').then(r=>r.json()).then(s=>{document.querySelector('#mode').textContent=s.mode==='AI endpoint'?'AI endpoint configured':'Demo mode · configure AI endpoint for live calls';}).catch(()=>document.querySelector('#mode').textContent='Demo mode');
+  </script>
+</body>
+</html>
